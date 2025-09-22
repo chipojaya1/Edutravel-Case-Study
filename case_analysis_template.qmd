@@ -1,0 +1,335 @@
+---
+title: "EduTravel Analytics: Customer Retention Visualization Analysis"
+author: "Team [Team Name]"
+date: "`r Sys.Date()`"
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    theme: cosmo
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+# Executive Summary
+
+*Provide a brief overview of your key findings and visualization insights. This should be 2-3 sentences summarizing what your analysis reveals about EduTravel's customer retention patterns.*
+
+```{r}
+#| include: false
+
+# Load required libraries
+library(tidyverse)
+library(lubridate)
+library(scales)
+library(knitr)
+
+# Set consistent theme for all plots
+theme_set(theme_minimal())
+
+# Load data
+edutravel <- read_csv("edutravel_retention_data.csv")
+
+# Basic data preparation (copy from starter code as needed)
+edutravel <- edutravel |>
+  mutate(
+    # Convert date columns
+    Departure.Date = mdy(Departure.Date),
+    Return.Date = mdy(Return.Date),
+    Deposit.Date = mdy(Deposit.Date),
+    FirstMeeting = mdy(FirstMeeting),
+    LastMeeting = mdy(LastMeeting),
+
+    # Convert factor variables
+    From.Grade = factor(From.Grade),
+    To.Grade = factor(To.Grade),
+    Days = factor(Days),
+    Is.Non.Annual. = factor(Is.Non.Annual., labels = c("Annual", "Non-Annual")),
+    Parent.Meeting.Flag = factor(
+      Parent.Meeting.Flag,
+      labels = c("No Meeting", "Meeting Held")
+    ),
+    SingleGradeTripFlag = factor(
+      SingleGradeTripFlag,
+      labels = c("Multi-Grade", "Single Grade")
+    ),
+    School.Sponsor = factor(
+      School.Sponsor,
+      labels = c("Not Sponsored", "Sponsored")
+    ),
+    Retained.in.2012. = factor(
+      Retained.in.2012.,
+      labels = c("Not Retained", "Retained")
+    ),
+
+    # Create derived variables as needed
+    Trip.Length.Category = case_when(
+      Days == "1" ~ "Day Trip",
+      Days %in% c("2", "3") ~ "Short Trip",
+      Days %in% c("4", "5", "6") ~ "Medium Trip",
+      TRUE ~ "Long Trip"
+    ),
+
+    Lead.Time.Days = as.numeric(Departure.Date - Deposit.Date),
+
+    Region.Group = case_when(
+      Group.State %in% c("CA", "WA", "OR", "NV", "AK", "HI") ~ "West Coast",
+      Group.State %in% c("TX", "OK", "NM", "AZ", "AR", "LA") ~ "Southwest",
+      Group.State %in% c("FL", "GA", "SC", "NC", "VA", "TN", "KY", "AL", "MS") ~
+        "Southeast",
+      Group.State %in% c("NY", "NJ", "PA", "CT", "MA", "VT", "NH", "ME", "RI") ~
+        "Northeast",
+      Group.State %in% c("IL", "IN", "OH", "MI", "WI", "MN", "IA", "MO") ~
+        "Midwest",
+      TRUE ~ "Other"
+    )
+  )
+```
+
+# Part 1: Deep Analysis of Selected Question
+
+*Choose ONE question from Questions 1, 2, or 3. Presenting teams must use their assigned question.*
+
+## Question [X]: [Question Title]
+
+### Analysis Approach
+
+*Describe your analytical approach using Munzner's framework:*
+
+- **What**: *What data are you visualizing? Describe the variables, data types, and key attributes.*
+- **Why**: *What is the analytical goal? What patterns are you trying to discover or comparisons are you making?*
+- **How**: *What visual encodings will you use and why? How do they map to the data and goals?*
+
+### Data Exploration
+
+```{r}
+# Initial data exploration for your chosen question
+# Example: summary statistics, missing value patterns, distributions
+
+# Replace this with exploration relevant to your question
+edutravel |>
+  filter(!is.na(Retained.in.2012.)) |>
+  count(Retained.in.2012.) |>
+  mutate(percentage = n / sum(n) * 100)
+```
+
+### Visualization 1: [Descriptive Title]
+
+#### Design Rationale
+
+*Explain your design choices using visualization principles:*
+
+- **Encoding choices**: *Why did you choose position/color/size/etc.? Reference effectiveness ranking.*
+- **Pre-attentive attributes**: *What should viewers notice first? How did you direct attention?*
+- **Data handling**: *How did you address overplotting, missing values, or outliers?*
+- **Alternative approaches**: *What other encodings did you consider and why did you reject them?*
+
+```{r}
+# Your first visualization code here
+# Include extensive comments explaining each design choice
+
+# Example structure:
+# edutravel |>
+#   filter(...) |>  # Explain filtering choices
+#   ggplot(aes(x = ..., y = ..., color = ...)) +  # Explain aesthetic mappings
+#   geom_point(alpha = 0.6) +  # Explain geom choice and parameters
+#   scale_color_viridis_d() +  # Explain color scale choice
+#   labs(title = "...", subtitle = "...", caption = "...") +  # Clear labeling
+#   theme_minimal() +
+#   theme(...)  # Any theme customizations
+```
+
+#### Key Insights
+
+*What patterns does this visualization reveal? What can Rachel Thompson learn from this?*
+
+### Visualization 2: [Descriptive Title]
+
+#### Design Rationale
+
+*Focus on how this visualization builds on or complements the first one.*
+
+```{r}
+# Your second visualization code here
+# Show iteration or a different perspective on the same question
+```
+
+#### Key Insights
+
+*What additional insights does this provide?*
+
+### Visualization 3: [Descriptive Title] (Optional)
+
+#### Design Rationale
+
+*If you create a third visualization, explain how it completes your analysis.*
+
+```{r}
+# Your third visualization (if needed)
+```
+
+#### Key Insights
+
+### Design Iteration Process
+
+*Document your design evolution:*
+
+1. **Initial approach**: *What did you try first and why didn't it work?*
+2. **Refinements**: *What specific changes did you make and why?*
+3. **Final design**: *How does your final design solve the visualization challenges?*
+
+*Include screenshots or code of earlier versions if helpful.*
+
+### Framework Application
+
+#### Munzner's Taxonomy Applied
+
+- **Data**: *Describe your data abstraction (items, attributes, ordering, etc.)*
+- **Tasks**: *What specific tasks does your visualization support?*
+- **Visual Encoding**: *Map your encoding choices to effectiveness principles*
+- **Interaction**: *Although we're creating static plots, how might interaction help?*
+
+#### Perceptual Principles
+
+*Reference specific principles:*
+- **Effectiveness ranking**: *How did Cleveland & McGill's ranking influence your choices?*
+- **Pre-attentive processing**: *What elements pop out automatically?*
+- **Gestalt principles**: *How do proximity, similarity, etc. group your visual elements?*
+
+---
+
+# Part 2: Analysis of Medium-High Difficulty Questions
+
+*All teams must complete both Question 4 and Question 5.*
+
+## Question 4: Customer Engagement and Meeting Patterns
+
+### Analysis Approach
+
+```{r}
+# Data preparation specific to engagement patterns
+# Focus on temporal variables and meeting data
+```
+
+### Visualization 4A: [Title]
+
+```{r}
+# First visualization for Question 4
+# Focus on temporal patterns or engagement intensity
+```
+
+### Visualization 4B: [Title]
+
+```{r}
+# Second visualization for Question 4
+# Different perspective or complementary analysis
+```
+
+### Key Insights for Question 4
+
+*What do the engagement patterns reveal about retention?*
+
+## Question 5: Operational Success and Group Formation
+
+### Analysis Approach
+
+```{r}
+# Data preparation for operational metrics
+# Focus on group size, revenue, and operational efficiency
+```
+
+### Visualization 5A: [Title]
+
+```{r}
+# First visualization for Question 5
+# Focus on operational success metrics
+```
+
+### Visualization 5B: [Title]
+
+```{r}
+# Second visualization for Question 5
+# Different dimension of operational success
+```
+
+### Key Insights for Question 5
+
+*What operational patterns support customer retention?*
+
+---
+
+# Part 3: Reflection on Visualization Design
+
+## What Worked Well
+
+*Reflect on your successful design choices:*
+
+- **Effective encodings**: *Which visual mappings communicated patterns clearly?*
+- **Data handling**: *How did you successfully address data challenges?*
+- **Framework application**: *Where did theoretical principles guide good decisions?*
+
+## Challenges and Solutions
+
+*Discuss problems you encountered:*
+
+- **Technical challenges**: *Overplotting, missing data, scale issues, etc.*
+- **Design challenges**: *Encoding conflicts, color choices, layout problems*
+- **Data challenges**: *Complex relationships, many categories, extreme values*
+
+*For each challenge, explain how you solved it (or why you couldn't).*
+
+## Key Lessons About Educational Travel Data
+
+*Specific insights about this domain:*
+
+- **Data characteristics**: *What makes educational travel data unique to visualize?*
+- **Business context**: *How did understanding EduTravel's business inform your design choices?*
+- **Audience considerations**: *How did you adapt visualizations for Rachel Thompson and her team?*
+
+## Framework Application Insights
+
+*Reflect on using visualization theory:*
+
+- **Munzner's framework**: *How did What/Why/How thinking help or hinder your process?*
+- **Effectiveness principles**: *When did rankings help? When were they insufficient?*
+- **Design process**: *How did iteration improve your visualizations?*
+
+## Recommendations for Future Analysis
+
+*If you had more time/tools, what would you explore next?*
+
+- **Additional variables**: *What data would enhance the analysis?*
+- **Interactive features**: *How could interaction reveal deeper patterns?*
+- **Statistical analysis**: *What modeling might complement the visualizations?*
+
+---
+
+# Appendix: Technical Notes
+
+## Data Quality Issues
+
+```{r}
+# Document any data quality issues you discovered
+# Missing values, outliers, inconsistencies, etc.
+```
+
+## Code Optimization
+
+*Document any performance considerations or code improvements you made.*
+
+## Reproducibility Notes
+
+*Any special instructions for reproducing your analysis.*
+
+---
+
+**Word Count**: *Aim for 2,000-3,000 words total excluding code*
+
+**Code Comments**: *Ensure every design choice is explained in comments*
+
+**Citations**: *Reference course materials and visualization principles explicitly*

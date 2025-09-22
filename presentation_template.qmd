@@ -1,0 +1,394 @@
+---
+title: "EduTravel Analytics: [Your Question Title]"
+subtitle: "Data Visualization Case Analysis"
+author: "Team [Team Name]"
+date: "`r Sys.Date()`"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    chalkboard: false
+    preview-links: auto
+    logo: ""
+    footer: "EduTravel Analytics - Team [Team Name]"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+
+# Load required libraries
+library(tidyverse)
+library(lubridate)
+library(scales)
+
+# Set consistent theme
+theme_set(theme_minimal(base_size = 14))
+
+# Load and prepare data
+edutravel <- read_csv("data/edutravel_retention_data.csv")
+
+# Data preparation (copy from your analysis)
+edutravel <- edutravel |>
+  mutate(
+    Departure.Date = mdy(Departure.Date),
+    Return.Date = mdy(Return.Date),
+    Retained.in.2012. = factor(
+      Retained.in.2012.,
+      labels = c("Not Retained", "Retained")
+    ),
+    # Add other transformations as needed
+  )
+```
+
+# Overview
+
+## The Challenge
+
+::::: {.columns}
+
+:::: {.column width="60%"}
+
+**EduTravel's Situation:**
+
+- Educational travel company serving K-12 schools
+- 2,392 customer groups in dataset
+- Rising competition and customer acquisition costs
+- Need to understand retention patterns
+
+**Our Focus: [Question X]**
+
+*Brief description of your chosen question*
+
+::::
+
+:::: {.column width="40%"}
+
+**Key Numbers:**
+
+- 2,392 customer groups
+- 56 variables tracked
+- [X]% overall retention rate
+- $[X] average trip cost
+
+::::
+
+:::::
+
+## Visualization Challenge
+
+**Data Characteristics:**
+- High-dimensional categorical data
+- Wide range of continuous variables
+- 2,392 observations (overplotting risk)
+- Missing values in key variables
+
+**Design Goals:**
+- Support Rachel Thompson's decision-making
+- Reveal actionable retention patterns
+- Handle complexity without losing clarity
+
+# Analysis Approach
+
+## Framework Application
+
+::::: {.columns}
+
+:::: {.column width="50%"}
+
+**What (Data)**
+- Customer groups (items)
+- Trip, school, financial attributes
+- Categorical and quantitative variables
+- Temporal patterns
+
+**Why (Tasks)**
+- Discover retention patterns
+- Compare customer segments
+- Identify at-risk groups
+
+::::
+
+:::: {.column width="50%"}
+
+**How (Visual Encoding)**
+- Position for primary comparisons
+- Color for categorical groupings
+- Faceting for multiple dimensions
+- Transparency for overplotting
+
+**Design Principles**
+- Effectiveness ranking priorities
+- Pre-attentive attribute usage
+- Clear visual hierarchy
+
+::::
+
+:::::
+
+# Visualization 1: [Title]
+
+## Initial Approach
+
+```{r}
+#| fig-width: 10
+#| fig-height: 6
+
+# Show your first attempt/iteration
+# Include code if it demonstrates a key point
+```
+
+**What we tried:** *Brief description*
+
+**Problems:** *What didn't work and why*
+
+## Design Iteration
+
+```{r}
+#| fig-width: 10
+#| fig-height: 6
+
+# Show your improved version
+```
+
+**Key changes:**
+- Encoding choice refinements
+- Data handling improvements
+- Visual clarity enhancements
+
+## Final Design
+
+```{r}
+#| fig-width: 11
+#| fig-height: 7
+
+# Your final, polished visualization
+```
+
+## Design Rationale
+
+**Encoding Choices:**
+- **Position**: Primary variable for effectiveness
+- **Color**: [Explain color usage]
+- **[Other elements]**: [Justify each choice]
+
+**Problem Solving:**
+- **Overplotting**: [Your solution]
+- **Missing data**: [How handled]
+- **Scale issues**: [Approach taken]
+
+# Visualization 2: [Title]
+
+## Complementary Perspective
+
+```{r}
+#| fig-width: 11
+#| fig-height: 7
+
+# Your second major visualization
+```
+
+**Different angle:** *How this builds on or contrasts with Viz 1*
+
+**New insights:** *What patterns emerge here*
+
+## Framework Application
+
+**Perceptual Principles Applied:**
+
+:::: {.incremental}
+- Cleveland & McGill effectiveness ranking guided [specific choice]
+- Pre-attentive color draws attention to [key pattern]
+- Gestalt proximity groups [related elements]
+- Avoided [common pitfall] by [solution]
+::::
+
+# Key Insights
+
+## Pattern 1: [Key Finding]
+
+::::: {.columns}
+
+:::: {.column width="40%"}
+
+**What we found:**
+- Specific quantitative result
+- Statistical pattern
+- Unexpected relationship
+
+**Implication:**
+- Business significance
+- Actionable insight for Rachel
+
+::::
+
+:::: {.column width="60%"}
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+
+# Supporting visualization or key excerpt
+```
+
+::::
+
+:::::
+
+## Pattern 2: [Key Finding]
+
+::::: {.columns}
+
+:::: {.column width="60%"}
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+
+# Supporting visualization
+```
+
+::::
+
+:::: {.column width="40%"}
+
+**Discovery:**
+- [Specific finding]
+- [Quantified impact]
+
+**For EduTravel:**
+- [Strategic implication]
+- [Operational recommendation]
+
+::::
+
+:::::
+
+## Pattern 3: [Key Finding]
+
+**Synthesis across visualizations:**
+
+- How findings connect
+- Broader implications
+- Limitations to acknowledge
+
+# Design Lessons
+
+## What Worked
+
+::::: {.columns}
+
+:::: {.column width="50%"}
+
+**Successful Techniques:**
+- [Specific encoding that worked well]
+- [Data handling approach]
+- [Visual design element]
+
+**Framework Value:**
+- Munzner's taxonomy guided [decision]
+- Effectiveness ranking prevented [mistake]
+
+::::
+
+:::: {.column width="50%"}
+
+**Iteration Benefits:**
+- Version 1 → 2: [Improvement]
+- Version 2 → 3: [Refinement]
+- Final result: [Achievement]
+
+**Theory in Practice:**
+- [Principle] led to [design choice]
+- [Concept] helped solve [problem]
+
+::::
+
+:::::
+
+## Challenges Overcome
+
+**Technical Issues:**
+- **Overplotting**: Solved with [technique]
+- **Missing values**: Handled by [approach]
+- **Scale differences**: Addressed through [method]
+
+**Design Tensions:**
+- **Simplicity vs. completeness**: Balanced by [solution]
+- **Accuracy vs. clarity**: Resolved through [choice]
+- **Multiple audiences**: Accommodated via [design]
+
+# Business Implications
+
+## For Rachel Thompson
+
+**Immediate Actions:**
+1. Focus retention efforts on [specific segment]
+2. Monitor [key metric] as early warning
+3. Adjust [business practice] for [customer type]
+
+**Strategic Insights:**
+- [Pattern] suggests [business opportunity]
+- [Finding] challenges assumption about [belief]
+- [Trend] indicates need for [operational change]
+
+## Limitations & Next Steps
+
+**Analysis Limitations:**
+- Static snapshots vs. dynamic patterns
+- Correlation vs. causation
+- Missing variables: [what we'd want]
+
+**Future Analysis:**
+- Interactive exploration of [specific area]
+- Time-series analysis of [trend]
+- Statistical modeling of [relationship]
+
+# Questions & Discussion
+
+## Key Takeaways
+
+1. **Visualization Design**: [Your key lesson about encoding/design]
+
+2. **Business Insight**: [Your key finding about retention]
+
+3. **Framework Application**: [How theory guided practice]
+
+---
+
+**Questions?**
+
+*Ready to discuss design choices, technical approaches, or business implications*
+
+---
+
+## Appendix: Code Examples {.smaller}
+
+```{r}
+#| echo: true
+#| eval: false
+
+# Show key code snippets that demonstrate important techniques
+edutravel |>
+  filter(!is.na(key_variable)) |>
+  ggplot(aes(x = variable1, y = variable2, color = category)) +
+  geom_point(alpha = 0.6, size = 2) +
+  scale_color_viridis_d(name = "Category") +
+  labs(
+    title = "Clear, Descriptive Title",
+    subtitle = "Informative subtitle with context",
+    x = "X-axis Label (units)",
+    y = "Y-axis Label (units)",
+    caption = "Data source and key assumptions"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 16, face = "bold"),
+    legend.position = "bottom"
+  )
+```
+
+**Design rationale**: *Explain the encoding choices shown in code*
